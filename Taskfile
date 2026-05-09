@@ -1,0 +1,43 @@
+#!/bin/bash
+# See https://github.com/adriancooney/Taskfile for examples
+
+# Sane error handling
+set -e -o pipefail -x
+
+### FUNCTIONS GO HERE
+function default {
+	# Fill this to run a default task (with whatever arguments you want too)
+	diff
+}
+
+function diff {
+    : "Produce a patch from the fixed release to the current state"
+    git diff --no-prefix '5d19c9a3a9d3af725fec6b050fe65b832dd60d27' HEAD -- ':(exclude)Taskfile'
+}
+
+function locate {
+    : "Search for a package within the texlive tar"
+    tar t -Jf texlive-20190410-texmf.tar.xz | grep -i "$1"
+}
+
+function dl {
+    : "Redownload the correct version of the texlive tar"
+    curl -sSL --remote-name "http://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2019/texlive-20190410-texmf.tar.xz"
+}
+
+function reformat {
+    : "Reformat all bazel files"
+    buildifier -r .
+}
+
+### /FUNCTIONS GO HERE
+
+# Auto-generate list of tasks
+function help {
+	: "Auto-generate list of tasks, including documentation noop statements in this format"
+	compgen -A function | while read -r name ; do
+		paste <(printf '%s' "$name") <(type "$name" | grep -o '^[[:space:]]*:.*')
+	done
+}
+
+"${@:-default}"

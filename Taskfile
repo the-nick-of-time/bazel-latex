@@ -17,12 +17,12 @@ function diff {
 
 function locate {
     : "Search for a package within the texlive tar"
-    tar t -Jf texlive-20190410-texmf.tar.xz | grep -i "$1"
+    tar t -Jf texlive-20220321-texmf.tar.xz | grep -i "$1"
 }
 
 function dl {
     : "Redownload the correct version of the texlive tar"
-    curl -sSL --remote-name "http://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2019/texlive-20190410-texmf.tar.xz"
+    curl -sSL --remote-name "http://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2022/texlive-20220321-texmf.tar.xz"
 }
 
 function reformat {

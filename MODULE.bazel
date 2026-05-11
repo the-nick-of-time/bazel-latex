@@ -4,9 +4,9 @@
 
 module(
     name = "bazel_latex",
-    version = "1.2.2",
     compatibility_level = 0,
     repo_name = "bazel_latex",
+    version = "1.2.2",
 )
 
 bazel_dep(name = "platforms", version = "0.0.10")
@@ -15,11 +15,13 @@ bazel_dep(name = "rules_python", version = "0.36.0")
 bazel_dep(name = "rules_shell", version = "0.6.1")
 
 pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
+
 pip.parse(
     hub_name = "py_deps",
     python_version = "3.11",
     requirements_lock = "//:requirements_lock.txt",
 )
+
 use_repo(pip, "py_deps")
 
 register_toolchains(
@@ -31,7 +33,9 @@ register_toolchains(
 )
 
 texlive_repositories = use_extension("//:extensions.bzl", "texlive_repositories")
+
 texlive_repositories.install()
+
 use_repo(
     texlive_repositories,
     "bazel_latex_texlive",
@@ -55,6 +59,7 @@ use_repo(
 )
 
 module_repositories = use_extension("//:repositories.bzl", "module_repositories")
+
 use_repo(
     module_repositories,
     "bazel_latex_latexrun",

@@ -244,6 +244,15 @@ latex_package(
 )
 
 latex_package(
+    name = "cuisine",
+    srcs = [
+        ":nicefrac",
+        "@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__cuisine",
+    ],
+    tests = ["cuisine_test.tex"],
+)
+
+latex_package(
     name = "currfile",
     srcs = [
         ":filehook",
@@ -304,6 +313,19 @@ latex_package(
         "@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__datetime2-english",
     ],
     tests = ["datetime2_english_test.tex"],
+)
+
+latex_package(
+    name = "diagbox",
+    srcs = [
+        ":array",
+        ":calc",
+        ":fp",
+        ":keyval",
+        ":pict2e",
+        "@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__diagbox",
+    ],
+    tests = ["diagbox_test.tex"],
 )
 
 latex_package(
@@ -452,6 +474,12 @@ latex_package(
 )
 
 latex_package(
+    name = "footmisc",
+    srcs = ["@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__footmisc"],
+    tests = ["footmisc_test.tex"],
+)
+
+latex_package(
     name = "fp",
     srcs = ["@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__fp"],
     tests = ["fp_test.tex"],
@@ -564,6 +592,12 @@ latex_package(
         "@bazel_latex_texlive//:texlive_texmf__texmf-dist__fonts__vf__adobe__helvetic",
     ],
     tests = ["helvet_test.tex"],
+)
+
+latex_package(
+    name = "hhline",
+    srcs = ["@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__tools"],
+    tests = ["hhline_test.tex"],
 )
 
 latex_package(
@@ -720,6 +754,19 @@ latex_package(
 )
 
 latex_package(
+    name = "libertine",
+    srcs = [
+        ":fontspec",
+        ":xkeyval",
+        "@bazel_latex_texlive//:texlive_texmf__texmf-dist__fonts__opentype__public__libertine",
+        "@bazel_latex_texlive//:texlive_texmf__texmf-dist__fonts__tfm__public__libertine",
+        "@bazel_latex_texlive//:texlive_texmf__texmf-dist__fonts__type1__public__libertine",
+        "@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__libertine",
+    ],
+    tests = ["libertine_test.tex"],
+)
+
+latex_package(
     name = "listings",
     srcs = [
         ":keyval",
@@ -771,6 +818,13 @@ latex_package(
         "@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__lualatex__luacode",
     ],
     tests = ["luacode_test.tex"],
+)
+
+latex_package(
+    name = "luaotfload",
+    srcs = [
+        "@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__luaotfload",
+    ],
 )
 
 latex_package(
@@ -929,9 +983,39 @@ latex_package(
 )
 
 latex_package(
+    name = "nicefrac",
+    srcs = ["@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__units"],
+    tests = ["nicefrac_test.tex"],
+)
+
+latex_package(
+    name = "nameref",
+    srcs = [":hyperref"],
+)
+
+latex_package(
     name = "nth",
     srcs = ["@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__generic__nth"],
     tests = ["nth_test.tex"],
+)
+
+latex_package(
+    name = "pagecolor",
+    srcs = [
+        ":keyval",
+        ":xcolor",
+        "@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__pagecolor",
+    ],
+    tests = ["pagecolor_test.tex"],
+)
+
+latex_package(
+    name = "pageslts",
+    srcs = [
+        ":undolabl",
+        "@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__pageslts",
+    ],
+    tests = ["pageslts_test.tex"],
 )
 
 latex_package(
@@ -1005,6 +1089,12 @@ latex_package(
     name = "placeins",
     srcs = ["@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__placeins"],
     tests = ["placeins_test.tex"],
+)
+
+latex_package(
+    name = "pict2e",
+    srcs = ["@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__pict2e"],
+    tests = ["pict2e_test.tex"],
 )
 
 latex_package(
@@ -1092,6 +1182,15 @@ latex_package(
 )
 
 latex_package(
+    name = "subfiles",
+    srcs = ["@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__subfiles", ":import"],
+    tests = [
+        "subfiles_child_test.tex",
+        "subfiles_test.tex",
+    ],
+)
+
+latex_package(
     name = "substr",
     srcs = ["@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__substr"],
     tests = ["substr_test.tex"],
@@ -1101,6 +1200,15 @@ latex_package(
     name = "svn-prov",
     srcs = ["@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__svn-prov"],
     tests = ["svn-prov_test.tex"],
+)
+
+latex_package(
+    name = "tablefootnote",
+    srcs = [
+        ":xifthen",
+        "@texlive_texmf__texmf-dist__tex__latex__tablefootnote",
+    ],
+    tests = ["tablefootnote_test.tex"],
 )
 
 latex_package(
@@ -1144,6 +1252,27 @@ latex_package(
         "@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__tex-gyre",
     ],
     tests = ["tgheros_test.tex"],
+)
+
+latex_package(
+    name = "thumbs",
+    srcs = [
+        ":everyshi",
+        ":pagecolor",
+        ":pageslts",
+        ":xcolor",
+        "@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__thumbs",
+    ],
+    tests = ["thumbs_test.tex"],
+)
+
+latex_package(
+    name = "tipa",
+    srcs = [
+        "@bazel_latex_texlive//:texlive_texmf__texmf-dist__fonts__tfm__public__tipa",
+        "@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__tipa",
+    ],
+    tests = ["tipa_test.tex"],
 )
 
 latex_package(
@@ -1241,6 +1370,12 @@ latex_package(
 )
 
 latex_package(
+    name = "undolabl",
+    srcs = ["@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__undolabl"],
+    tests = ["undolabl_test.tex"],
+)
+
+latex_package(
     name = "unicode-math",
     srcs = [
         ":amsmath",
@@ -1280,6 +1415,12 @@ latex_package(
     name = "verbatim",
     srcs = [":tools"],
     tests = ["verbatim_test.tex"],
+)
+
+latex_package(
+    name = "wrapfig",
+    srcs = ["@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__wrapfig"],
+    tests = ["wrapfig_test.tex"],
 )
 
 latex_package(

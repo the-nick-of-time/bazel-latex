@@ -1176,12 +1176,12 @@ latex_package(
 latex_package(
     name = "todonotes",
     srcs = [
-            "@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__todonotes",
-            ":xkeyval",
-            ":xcolor",
-            ":tikz",
-        ],
-        tests = ["todonotes_test.tex"],
+        ":tikz",
+        ":xcolor",
+        ":xkeyval",
+        "@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__todonotes",
+    ],
+    tests = ["todonotes_test.tex"],
 )
 
 latex_package(

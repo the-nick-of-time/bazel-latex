@@ -322,8 +322,7 @@ def _latex_to_svg_impl(ctx):
 
 _latex_to_svg = rule(
     attrs = {
-        "args": attr.string_list(
-        ),
+        "args": attr.string_list(),
         "deps": attr.label_list(),
         "font_maps": attr.label_list(
             allow_files = True,

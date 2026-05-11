@@ -915,6 +915,12 @@ latex_package(
 )
 
 latex_package(
+    name = "multirow",
+    srcs = ["@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__multirow"],
+    tests = ["multirow_test.tex"],
+)
+
+latex_package(
     name = "needspace",
     srcs = [
         "@bazel_latex_texlive//:texlive_texmf__texmf-dist__tex__latex__needspace",
